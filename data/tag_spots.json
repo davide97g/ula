@@ -1,0 +1,304 @@
+{
+ "spots": [
+  {
+   "id": "t00",
+   "x": 50.92,
+   "z": 50.96,
+   "nx": 0.5572,
+   "nz": -0.8304,
+   "w": 5.0,
+   "street": "Piazza San Paolo",
+   "building": 376511574
+  },
+  {
+   "id": "t01",
+   "x": 83.86,
+   "z": -60.05,
+   "nx": 0.5452,
+   "nz": -0.8383,
+   "w": 4.25,
+   "street": "Via Antonio Meucci",
+   "building": 376511998
+  },
+  {
+   "id": "t02",
+   "x": -78.53,
+   "z": -65.95,
+   "nx": 0.5399,
+   "nz": -0.8417,
+   "w": 5.0,
+   "street": "Largo Don Attilio Pozzan",
+   "building": 376510426
+  },
+  {
+   "id": "t03",
+   "x": -93.25,
+   "z": 121.69,
+   "nx": 0.5254,
+   "nz": -0.8509,
+   "w": 5.0,
+   "street": "Via Gioacchino Rossini",
+   "building": 376511568
+  },
+  {
+   "id": "t04",
+   "x": 8.27,
+   "z": 168.34,
+   "nx": -0.5448,
+   "nz": 0.8386,
+   "w": 5.0,
+   "street": "Via Gioacchino Rossini",
+   "building": 428416389
+  },
+  {
+   "id": "t05",
+   "x": 165.17,
+   "z": 33.67,
+   "nx": -0.8297,
+   "nz": -0.5582,
+   "w": 5.0,
+   "street": "Viale Pietro Ceccato",
+   "building": 428392909
+  },
+  {
+   "id": "t06",
+   "x": 7.22,
+   "z": -125.19,
+   "nx": -0.8367,
+   "nz": -0.5477,
+   "w": 5.0,
+   "street": "Via Giacomo Puccini",
+   "building": 376509635
+  },
+  {
+   "id": "t07",
+   "x": -204.55,
+   "z": 55.88,
+   "nx": -0.5057,
+   "nz": 0.8627,
+   "w": 5.0,
+   "street": "Viale Milano",
+   "building": 376510387
+  },
+  {
+   "id": "t08",
+   "x": 227.05,
+   "z": 159.31,
+   "nx": -0.5137,
+   "nz": 0.858,
+   "w": 5.0,
+   "street": "Via Arrigo Boito",
+   "building": 507524274
+  },
+  {
+   "id": "t09",
+   "x": 127.22,
+   "z": -226.86,
+   "nx": -0.8312,
+   "nz": -0.556,
+   "w": 5.0,
+   "street": "Via Antonio Pacinotti",
+   "building": 376512054
+  },
+  {
+   "id": "t10",
+   "x": 263.38,
+   "z": -7.81,
+   "nx": -0.8319,
+   "nz": -0.5549,
+   "w": 5.0,
+   "street": "Via Guglielmo Marconi",
+   "building": 428391260
+  },
+  {
+   "id": "t11",
+   "x": 108.99,
+   "z": 126.6,
+   "nx": -0.5384,
+   "nz": 0.8427,
+   "w": 5.0,
+   "street": "Viale Pietro Ceccato",
+   "building": 428417089
+  },
+  {
+   "id": "t12",
+   "x": 146.74,
+   "z": 238.22,
+   "nx": 0.8396,
+   "nz": 0.5432,
+   "w": 5.0,
+   "street": "Via Luigi Galvani",
+   "building": 428393228
+  },
+  {
+   "id": "t13",
+   "x": 280.33,
+   "z": 77.01,
+   "nx": -0.8377,
+   "nz": -0.5461,
+   "w": 4.35,
+   "street": "Via Luigi Galvani",
+   "building": 507524281
+  },
+  {
+   "id": "t14",
+   "x": -16.95,
+   "z": 271.06,
+   "nx": 0.8197,
+   "nz": 0.5728,
+   "w": 5.0,
+   "street": "Viale Pietro Ceccato",
+   "building": 428416426
+  },
+  {
+   "id": "t15",
+   "x": -67.07,
+   "z": 31.0,
+   "nx": 0.8367,
+   "nz": 0.5477,
+   "w": 5.0,
+   "street": "Via Galileo Galilei",
+   "building": 376510380
+  },
+  {
+   "id": "t16",
+   "x": -113.68,
+   "z": 308.03,
+   "nx": -0.7173,
+   "nz": -0.6968,
+   "w": 5.0,
+   "street": "Via Antonio Fogazzaro",
+   "building": 507539456
+  },
+  {
+   "id": "t17",
+   "x": 201.25,
+   "z": -127.5,
+   "nx": -0.854,
+   "nz": -0.5203,
+   "w": 5.0,
+   "street": "Via Alessandro Volta",
+   "building": 428389049
+  },
+  {
+   "id": "t18",
+   "x": -295.9,
+   "z": -171.37,
+   "nx": -0.672,
+   "nz": 0.7406,
+   "w": 5.0,
+   "street": "Via Monte Ortigara",
+   "building": 350596861
+  },
+  {
+   "id": "t19",
+   "x": 255.19,
+   "z": 303.53,
+   "nx": 0.5445,
+   "nz": -0.8387,
+   "w": 5.0,
+   "street": "Via Enrico Fermi",
+   "building": 507525903
+  },
+  {
+   "id": "t20",
+   "x": 3.9,
+   "z": 414.28,
+   "nx": -0.8044,
+   "nz": 0.5941,
+   "w": 5.0,
+   "street": "Via Battaglia",
+   "building": 508160455
+  },
+  {
+   "id": "t21",
+   "x": 397.29,
+   "z": -4.99,
+   "nx": -0.8177,
+   "nz": -0.5757,
+   "w": 5.0,
+   "street": "Via Archimede",
+   "building": 507523011
+  },
+  {
+   "id": "t22",
+   "x": 179.33,
+   "z": 351.61,
+   "nx": -0.5492,
+   "nz": 0.8357,
+   "w": 5.0,
+   "street": "Viale della Stazione",
+   "building": 507536267
+  },
+  {
+   "id": "t23",
+   "x": 287.22,
+   "z": -253.49,
+   "nx": -0.8231,
+   "nz": -0.5679,
+   "w": 5.0,
+   "street": "Via Alessandro Volta",
+   "building": 376509555
+  },
+  {
+   "id": "t24",
+   "x": 332.0,
+   "z": -93.97,
+   "nx": 0.5417,
+   "nz": -0.8406,
+   "w": 5.0,
+   "street": "Via Pietro Mascagni",
+   "building": 428391239
+  },
+  {
+   "id": "t25",
+   "x": 301.97,
+   "z": 225.17,
+   "nx": -0.8378,
+   "nz": -0.546,
+   "w": 4.85,
+   "street": "Via Enrico Fermi",
+   "building": 507525926
+  },
+  {
+   "id": "t26",
+   "x": 287.81,
+   "z": -361.93,
+   "nx": 0.5265,
+   "nz": -0.8502,
+   "w": 4.28,
+   "street": "Via Tevere",
+   "building": 376509330
+  },
+  {
+   "id": "t27",
+   "x": -144.39,
+   "z": 414.75,
+   "nx": -0.7169,
+   "nz": -0.6972,
+   "w": 5.0,
+   "street": "Via Alessandro Manzoni",
+   "building": 508160736
+  },
+  {
+   "id": "t28",
+   "x": 347.87,
+   "z": -192.58,
+   "nx": 0.8368,
+   "nz": 0.5474,
+   "w": 5.0,
+   "street": "Via Domenico Cimarosa",
+   "building": 428388833
+  },
+  {
+   "id": "t29",
+   "x": -258.64,
+   "z": -290.38,
+   "nx": 0.7928,
+   "nz": 0.6095,
+   "w": 5.0,
+   "street": "Via Giacomo Chilesotti",
+   "building": 350594381
+  }
+ ]
+}

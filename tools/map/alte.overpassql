@@ -1,0 +1,26 @@
+[out:json][timeout:300];
+(
+  way["highway"](45.476,11.405,45.510,11.458);
+  way["building"](45.476,11.405,45.510,11.458);
+  way["building:part"](45.476,11.405,45.510,11.458);
+  way["landuse"](45.476,11.405,45.510,11.458);
+  way["leisure"](45.476,11.405,45.510,11.458);
+  way["natural"](45.476,11.405,45.510,11.458);
+  way["waterway"](45.476,11.405,45.510,11.458);
+  way["railway"](45.476,11.405,45.510,11.458);
+  way["amenity"](45.476,11.405,45.510,11.458);
+  way["place"](45.476,11.405,45.510,11.458);
+  relation["building"](45.476,11.405,45.510,11.458);
+  relation["landuse"](45.476,11.405,45.510,11.458);
+  relation["natural"="water"](45.476,11.405,45.510,11.458);
+  node["highway"~"traffic_signals|street_lamp|stop|crossing|give_way"](45.476,11.405,45.510,11.458);
+  node["natural"="tree"](45.476,11.405,45.510,11.458);
+  node["amenity"~"place_of_worship|fuel|bar|cafe|restaurant|pharmacy|parking"](45.476,11.405,45.510,11.458);
+  node["shop"](45.476,11.405,45.510,11.458);
+  node["place"](45.476,11.405,45.510,11.458);
+  node["historic"](45.476,11.405,45.510,11.458);
+  node["tourism"](45.476,11.405,45.510,11.458);
+);
+out body;
+>;
+out skel qt;

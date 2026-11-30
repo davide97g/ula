@@ -1,0 +1,10 @@
+{
+ "_doc": "Hand edits applied by tools/map/build_places.py after the census. edit: name -> fields to replace; hide: names never shown; add: new places {name, gta_name, gta_tagline, category, lat, lon}.",
+ "edit": {
+  "Autofficina King": {"gta_name": "Autofficina King", "gta_tagline": "Re dei motori, dal tagliando in su"},
+  "Sala di preghiera islamica di Viale Milano": {"gta_name": "Centro Culturale", "gta_tagline": ""},
+  "Sala di preghiera di Via Pacinotti": {"gta_name": "Sala di preghiera", "gta_tagline": ""}
+ },
+ "hide": [],
+ "add": []
+}
