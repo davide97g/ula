@@ -191,7 +191,7 @@ func _dress() -> void:
 				mi.material_override = _mat("hair", str(look.hair), mi.mesh.surface_get_material(0))
 			_:
 				if n.begins_with("Hair_"):
-					mi.visible = n == style and not (cap_on and n in ["Hair_Buns", "Hair_SimpleParted", "Hair_Long"])
+					mi.visible = n == style and not (cap_on and n != "Hair_Beard")
 					mi.visibility_range_end = 50.0
 					mi.material_override = _mat("hair", str(look.hair), mi.mesh.surface_get_material(0))
 

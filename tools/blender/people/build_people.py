@@ -82,6 +82,10 @@ def garment(body, name, arm):
             keep.add(v.index)
         if name == "Pants" and 0.9 < z < 1.06:
             keep.add(v.index)
+    if name == "Top":   # clean collar: nothing that follows the neck
+        for v in body.data.vertices:
+            if sum(g.weight for g in v.groups if groups[g.group] in ("neck_01", "Head")) > 0.12:
+                keep.discard(v.index)
     if not keep:
         return None
     me = body.data.copy()
@@ -155,30 +159,51 @@ def head_mesh(name, src_path, arm, head_bone="Head"):
     return out
 
 
-def cap(arm, head_top, head_c):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=0.118, location=head_c)
+def cap(arm, body):
+    """Baseball cap fitted on the real skull: dome over the head verts above the brow, visor
+    out of the forehead (front = -Y in Blender)."""
+    groups = {g.index: g.name for g in body.vertex_groups}
+    pts = []
+    for v in body.data.vertices:
+        w = max((g.weight for g in v.groups if groups[g.group] == "Head"), default=0.0)
+        if w > 0.6:
+            pts.append(v.co.copy())
+    top = max(p.z for p in pts)
+    brow = top - 0.115 * HSCALE
+    skull = [p for p in pts if p.z > brow]
+    xs = [p.x for p in skull]
+    ys = [p.y for p in skull]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    rx, ry = (max(xs) - min(xs)) / 2 + 0.018, (max(ys) - min(ys)) / 2 + 0.018
+    rz = top - brow + 0.02
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1.0, location=(0, 0, 0))
     c = bpy.context.active_object
     c.name = "Cap"
     bm = bmesh.new()
     bm.from_mesh(c.data)
-    cut = [v for v in bm.verts if v.co.z < -0.005]
-    bmesh.ops.delete(bm, geom=cut, context="VERTS")
-    # brim
-    ring = [v for v in bm.verts if abs(v.co.z) < 0.012]
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.02], context="VERTS")
+    for v in bm.verts:
+        v.co = Vector((cx + v.co.x * rx, cy + v.co.y * ry, brow - 0.01 + max(v.co.z, 0.0) * rz))
+    # visor: a flat curved plate from the front rim, slightly down
+    front = cy - ry
+    ring = []
+    n = 12
+    for i in range(n + 1):
+        a = math.pi * (0.18 + 0.64 * i / n)          # front arc
+        x = cx + math.cos(a) * rx * 0.98
+        y = cy - math.sin(a) * ry * 0.98
+        ring.append((x, y))
+    inner = [bm.verts.new((x, y, brow + 0.012)) for x, y in ring]
+    outer = []
+    for x, y in ring:
+        d = Vector((x - cx, y - cy, 0)).normalized()
+        outer.append(bm.verts.new((x + d.x * 0.065, y + d.y * 0.075 - 0.015, brow + 0.002)))
+    for i in range(n):
+        bm.faces.new((inner[i], inner[i + 1], outer[i + 1], outer[i]))
     bm.to_mesh(c.data)
     bm.free()
-    c.scale = (1.0, 1.08, 0.82)
-    bpy.ops.object.transform_apply(scale=True)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.09, depth=0.012,
-                                        location=(head_c.x, head_c.y - 0.12, head_c.z + 0.005))
-    brim = bpy.context.active_object
-    brim.scale = (1.0, 0.75, 1.0)
-    bpy.ops.object.transform_apply(scale=True)
-    bpy.ops.object.select_all(action="DESELECT")
-    c.select_set(True)
-    brim.select_set(True)
-    bpy.context.view_layer.objects.active = c
-    bpy.ops.object.join()
+    for p in c.data.polygons:
+        p.use_smooth = True
     c.data.materials.clear()
     c.data.materials.append(FABRIC["Cap"])
     c.parent = arm
@@ -218,9 +243,7 @@ def build(sex):
     bm.to_mesh(body.data)
     bm.free()
     # head centre from the Head bone
-    hb = arm.data.bones["Head"]
-    head_c = arm.matrix_world @ hb.head_local + Vector((0, 0.01, 0.09 * HSCALE))
-    cap(arm, None, head_c)
+    cap(arm, body)
     for h in HAIRS[sex]:
         p = os.path.join(HAIR, h + ".gltf")
         if os.path.exists(p):
@@ -244,16 +267,16 @@ def preview(arm, path):
     scn.render.resolution_x = 900
     scn.render.resolution_y = 900
     for o in bpy.data.objects:
-        if o.name in ("Hair_Beard", "Hair_Buzzed", "Hair_Buns", "Hair_BuzzedFemale", "Cap"):
+        if o.name in ("Hair_Beard", "Hair_SimpleParted", "Hair_Long", "Hair_Buns", "Hair_BuzzedFemale"):
             o.hide_render = True
-    cols = {"Fabric_Top": (0.05, 0.05, 0.06), "Fabric_Pants": (0.25, 0.3, 0.42), "Fabric_Shoes": (0.95, 0.95, 0.95)}
+    cols = {"Fabric_Cap": (0.85, 0.1, 0.25), "Fabric_Top": (0.05, 0.05, 0.06), "Fabric_Pants": (0.25, 0.3, 0.42), "Fabric_Shoes": (0.95, 0.95, 0.95)}
     for m in bpy.data.materials:
         if m.name in cols:
             m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*cols[m.name], 1)
     cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
     scn.collection.objects.link(cam)
-    cam.location = (1.6, -3.2, 1.2)
-    cam.rotation_euler = (math.radians(86), 0, math.radians(27))
+    cam.location = (0.55, -0.85, 1.75)
+    cam.rotation_euler = (math.radians(88), 0, math.radians(33))
     scn.camera = cam
     sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN"))
     sun.data.energy = 4
